@@ -1,22 +1,22 @@
 @extends('layouts.admin')
 
 @section('content')
-<h1 class="text-3xl font-bold mb-6">Dashboard</h1>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+</head>
+<body>
 
-<div class="grid grid-cols-3 gap-6">
-    <div class="bg-white p-5 rounded-xl shadow">
-        <h2 class="text-gray-500">Total Alumni</h2>
-        <p class="text-2xl font-bold">120</p>
-    </div>
+<h1>Admin Dashboard</h1>
 
-    <div class="bg-white p-5 rounded-xl shadow">
-        <h2 class="text-gray-500">Alumni Bekerja</h2>
-        <p class="text-2xl font-bold">80</p>
-    </div>
+<p>Selamat datang Admin: {{ auth()->user()->name }}</p>
 
-    <div class="bg-white p-5 rounded-xl shadow">
-        <h2 class="text-gray-500">Alumni Kuliah</h2>
-        <p class="text-2xl font-bold">40</p>
-    </div>
-</div>
+<form method="POST" action="/logout">
+    @csrf
+    <button type="submit">Logout</button>
+</form>
+
+</body>
+</html>
 @endsection

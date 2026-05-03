@@ -30,22 +30,30 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'nisn' => ['required', 'string', 'max:20', 'unique:users,nisn'],
+            'tahun_lulus' => ['required', 'digits:4'],
+            'jurusan' => ['required', 'string', 'max:100'],
         ]);
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'nisn' => $request->nisn,
+            'tahun_lulus' => $request->tahun_lulus,
+            'jurusan' => $request->jurusan,
+            'role' => 'alumni',
+            'status' => 'pending'
         ]);
 
         event(new Registered($user));
 
-        Auth::login($user);
+         return redirect()->route('login')->with('success', 'Akun berhasil dibuat, tunggu verifikasi admin');
 
-        return redirect(route('dashboard', absolute: false));
     }
 }

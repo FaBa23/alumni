@@ -1,36 +1,63 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AlumniTrack</title>
+    @vite('resources/css/app.css')
+</head>
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+<body class="bg-gray-100">
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    <!-- Navbar -->
+    <nav class="bg-white shadow px-6 py-4 flex justify-between items-center">
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
-            @include('layouts.navigation')
+        <!-- Logo -->
+        <h1 class="text-xl font-bold text-gray-800">
+            AlumniTrack
+        </h1>
 
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endisset
+        <!-- Menu -->
+        <div class="hidden md:flex items-center space-x-6 text-gray-600">
 
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
-            </main>
+            <a href="{{ route('dashboard') }}"
+               class="hover:text-blue-600 font-medium">
+               Dashboard
+            </a>
+
+            <a href="{{ route('profil.karier')}}" class="hover:text-blue-600">
+                Profil
+            </a>
+
+            <a href="{{ route('lowongan.index') }}" class="hover:text-blue-600">
+                Lowongan
+            </a>
+
+            <a href="{{ route('forum.index') }}" class="hover:text-blue-600">
+                Forum
+            </a>
+
         </div>
-    </body>
+
+        <!-- User -->
+        <div class="flex items-center space-x-4">
+
+            <span class="text-gray-700 font-medium">
+                {{ auth()->user()->name }}
+            </span>
+
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded">
+                    Logout
+                </button>
+            </form>
+
+        </div>
+    </nav>
+
+    <main class="p-6">
+        @yield('content')
+    </main>
+
+</body>
 </html>

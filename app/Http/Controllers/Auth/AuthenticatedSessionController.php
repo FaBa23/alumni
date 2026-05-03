@@ -25,10 +25,24 @@ class AuthenticatedSessionController extends Controller
     public function store(LoginRequest $request): RedirectResponse
     {
         $request->authenticate();
-
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        $user = Auth::user();
+
+        if ($user->role === 'admin') {
+             return redirect()->route('admin.dashboard');
+        }
+
+        if ($user->status !== 'active') {
+
+            Auth::logout();
+
+            return redirect()->route('login')->withErrors([
+                'email' => 'Akun belum diverifikasi admin (status: pending).'
+            ]);
+        }
+
+        return redirect()->intended('/dashboard');
     }
 
     /**

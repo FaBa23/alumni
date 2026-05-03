@@ -13,9 +13,40 @@
     <aside class="w-64 bg-gray-900 text-white min-h-screen p-5">
         <h2 class="text-2xl font-bold mb-6">AlumniTrack1</h2>
         <ul class="space-y-3">
-            <li><a href="#" class="block p-2 rounded hover:bg-gray-700">Dashboard</a></li>
-            <li><a href="#" class="block p-2 rounded hover:bg-gray-700">Alumni</a></li>
-            <li><a href="#" class="block p-2 rounded hover:bg-gray-700">Logout</a></li>
+            <li>
+                <a href="{{ route('admin.dashboard') }}" class="block p-2 rounded hover:bg-gray-700">
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ route('admin.users.index') }}" class="block p-2 rounded hover:bg-gray-700">
+                    Kelola Akun
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ route('admin.lowongan') }}"
+                class="block p-2 rounded hover:bg-gray-700">
+                    Moderasi Lowongan
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ route('admin.forum.index') }}"
+                class="block p-2 rounded hover:bg-gray-700">
+                    Moderasi Forum
+                </a>
+            </li>
+
+            <li>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button class="w-full text-left p-2 rounded hover:bg-gray-700">
+                        Logout
+                    </button>
+                </form>
+            </li>
         </ul>
     </aside>
 
